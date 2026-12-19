@@ -41,19 +41,13 @@ async def fetch_stats(config):
 
     days = week_data.get("data") or []
     languages = {}
-    editors = {}
 
     for day in days:
         for language in day.get("languages") or []:
             name = language.get("name", "Other")
             languages[name] = languages.get(name, 0) + language.get("total_seconds", 0)
 
-        for editor in day.get("editors") or []:
-            name = editor.get("name", "Other")
-            editors[name] = editors.get(name, 0) + editor.get("total_seconds", 0)
-
     top_languages = sorted(languages.items(), key=lambda item: item[1], reverse=True)
-    top_editors = sorted(editors.items(), key=lambda item: item[1], reverse=True)
 
     return {
         "total": (lifetime_data.get("data") or {}).get("text", "0 hrs"),
@@ -70,8 +64,5 @@ async def fetch_stats(config):
         ],
         "languages": [
             {"name": name, "seconds": seconds} for name, seconds in top_languages[:5]
-        ],
-        "editors": [
-            {"name": name, "seconds": seconds} for name, seconds in top_editors[:3]
         ],
     }
