@@ -13,6 +13,18 @@ def _headers(config):
     return {"authorization": f"Basic {encoded}"}
 
 
+def _week_totals(days, key):
+    totals = {}
+
+    for day in days:
+        for item in day.get(key) or []:
+            name = item.get("name", "Other")
+            totals[name] = totals.get(name, 0) + item.get("total_seconds", 0)
+
+    ranked = sorted(totals.items(), key=lambda item: item[1], reverse=True)
+    return [{"name": name, "seconds": seconds} for name, seconds in ranked[:5]]
+
+
 async def fetch_stats(config):
     if not (config.wakatime_token or config.wakatime_api_key):
         return None
@@ -40,14 +52,8 @@ async def fetch_stats(config):
     week_data = await week.json()
 
     days = week_data.get("data") or []
-    languages = {}
-
-    for day in days:
-        for language in day.get("languages") or []:
-            name = language.get("name", "Other")
-            languages[name] = languages.get(name, 0) + language.get("total_seconds", 0)
-
-    top_languages = sorted(languages.items(), key=lambda item: item[1], reverse=True)
+    languages = _week_totals(days, "languages")
+    projects = _week_totals(days, "projects")
 
     return {
         "total": (lifetime_data.get("data") or {}).get("text", "0 hrs"),
@@ -62,7 +68,6 @@ async def fetch_stats(config):
             }
             for day in days
         ],
-        "languages": [
-            {"name": name, "seconds": seconds} for name, seconds in top_languages[:5]
-        ],
+        "languages": languages,
+        "projects": projects,
     }

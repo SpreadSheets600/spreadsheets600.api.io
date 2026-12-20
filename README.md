@@ -218,6 +218,7 @@ check that the game is enabled under **Registered Games**.
 - `weekSeconds`: the last seven days
 - `daily`: one `{ date, seconds }` entry per day for the last seven days
 - `languages`: top five languages for the week
+- `projects`: top five projects for the week
 
 `spotify.data` contains:
 
