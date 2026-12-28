@@ -6,7 +6,7 @@ from ascii import render
 from cache import Cache
 from cards import discord_svg, notice, spotify_svg
 from config import load
-from sources import anilist, discord, github, spotify, steam, wakatime
+from sources import anilist, discord, github, spotify, steam, twitter, wakatime
 from wallpapers import pick
 from web import json_response, svg_response, text_response
 from workers import Response, WorkerEntrypoint
@@ -102,6 +102,7 @@ def health(config):
             ),
             "anilist": bool(config.anilist_username),
             "discord": bool(config.discord_id),
+            "twitter": bool(config.twitter_username),
         },
     }
 
@@ -157,6 +158,7 @@ async def snapshot_data(config, cache):
         safe("spotify", spotify.fetch_snapshot(config, cache)),
         safe("anilist", anilist.fetch_stats(config)),
         safe("discord", discord.fetch_stats(config, cache)),
+        safe("twitter", twitter.fetch_stats(config, cache)),
     )
 
     snapshot = {
@@ -167,6 +169,7 @@ async def snapshot_data(config, cache):
         "spotify": results[3],
         "anilist": results[4],
         "discord": results[5],
+        "twitter": results[6],
     }
 
     await cache.set("snapshot", snapshot, SNAPSHOT_TTL)

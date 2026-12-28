@@ -23,7 +23,7 @@ never serves a stale card.
 | `GET /header?dir=headers` | Override the wallpaper folder for one request |
 | `GET /pfp` | `302` to the GitHub avatar |
 | `GET /ascii` | Plain-text terminal card (the current minimal renderer) |
-| `GET /snapshot` | Full JSON for GitHub, WakaTime, Steam, Spotify, AniList, and Discord |
+| `GET /snapshot` | Full JSON for GitHub, WakaTime, Steam, Spotify, AniList, Discord, and X |
 | `GET /discord` | Live Discord card as SVG: avatar, status, clan tag, profile badges and current activity (`?theme=dark\|light`) |
 | `GET /spotify` | Current or last played Spotify card as SVG (`?theme=dark\|light`) |
 
@@ -253,7 +253,7 @@ curl http://localhost:8787/snapshot
 
 Public values live in `wrangler.toml` under `[vars]`:
 
-- `GITHUB_LOGIN`, `STEAM_ID`, `ANILIST_USERNAME`, `DISCORD_ID`
+- `GITHUB_LOGIN`, `STEAM_ID`, `ANILIST_USERNAME`, `DISCORD_ID`, `TWITTER_USERNAME`
 - `WALLPAPER_REPO`, `WALLPAPER_BRANCH`, `WALLPAPER_DIR`
 - `PROFILE_REPO`, `PROFILE_BRANCH`
 

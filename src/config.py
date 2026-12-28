@@ -14,6 +14,7 @@ class Config:
     spotify_refresh_token: str | None
     discord_id: str | None
     anilist_username: str
+    twitter_username: str | None
     wallpaper_repo: str
     wallpaper_branch: str
     wallpaper_dir: str
@@ -47,6 +48,7 @@ def load(env):
         spotify_refresh_token=_get(env, "SPOTIFY_REFRESH_TOKEN") or None,
         discord_id=_get(env, "DISCORD_ID") or None,
         anilist_username=_get(env, "ANILIST_USERNAME", "SpreadSheeets"),
+        twitter_username=_get(env, "TWITTER_USERNAME") or None,
         wallpaper_repo=_get(env, "WALLPAPER_REPO", "SpreadSheets600/Wallpapers"),
         wallpaper_branch=_get(env, "WALLPAPER_BRANCH", "gh-pages"),
         wallpaper_dir=_get(env, "WALLPAPER_DIR", "thumbs"),
